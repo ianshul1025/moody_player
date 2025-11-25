@@ -7,7 +7,7 @@ export default function FacialExpression ({setSongs}) {
   const videoRef = useRef();
 
   const loadModels = async () => {
-    const MODEL_URL = "/models"; // relative path to public/models
+    const MODEL_URL = "/models"; 
     await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
     await faceapi.nets.faceExpressionNet.loadFromUri(MODEL_URL);
   };
@@ -65,10 +65,8 @@ export default function FacialExpression ({setSongs}) {
         muted
         className="user-video-feed"
       />
-
-      <button onClick={detectMood}>Detect Mood</button>
+      <button onClick={detectMood} className="btn btn-soft btn-secondary">Detect Mood</button>
     </div>
   );
 };
 
-//export default FacialExpression;
