@@ -45,7 +45,9 @@ export default function FacialExpression ({setSongs}) {
       }
     }
 
-    axios.get(`http://localhost:3000/songs?mood=${_expression}`)
+    axios.get(
+  `${import.meta.env.VITE_API_URL}/songs?mood=${_expression}`
+)
     .then(response=>{
       console.log(response.data);
       setSongs(response.data.songs);
